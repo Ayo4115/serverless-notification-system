@@ -68,15 +68,21 @@ IAM Role -  Permission
 ## Set Environmental Variables:
 
 In the Lambda Console, go to Configuration > Environment variables.
-     Add SNS_TOPIC_ARN: (Paste your ARN here).
+
+   . Add SNS_TOPIC_ARN: (Paste your ARN here)
      
-     Add TABLE_NAME: EventLogs.
+   . Add TABLE_NAME: EventLogs
 
 
 <img width="1338" height="525" alt="image" src="https://github.com/user-attachments/assets/e0215b05-3a52-4d2e-8032-5ddd8e31871e" />
 
-Python code
 
+
+## Python code
+
+
+
+```bash
 import boto3
 import json
 import uuid
@@ -146,8 +152,31 @@ def lambda_handler(event, context):
             'statusCode': 500,
             'body': json.dumps({'error': 'Internal Server Error', 'details': str(e)})
         }
+```
 
-"""
+
+## Step 4: Setup API Gateway (The Trigger)
+
+This creates the URL endpoint to trigger the system.
+
+1. Go to **API Gateway -> Create API -> HTTP API**.
+2. Click Add Integration and select Lambda. Choose your NotificationHandler function.
+3. **API** name: NotificationAPI.
+4. Configure routes: Method: POST, Resource Path: /notify.
+5. Click Create. You will receive an Invoke URL.
+
+
+<img width="1376" height="359" alt="image" src="https://github.com/user-attachments/assets/d058554e-05c5-499e-b7e0-c97aa093dcfe" />
+
+## Invoke URL
+
+
+<img width="1380" height="552" alt="image" src="https://github.com/user-attachments/assets/6fc366a5-0d60-475c-b59a-a6b466247e2a" />
+
+
+## Step 5: Testing the System
+
+You can trigger the event using a tool like Postman or curl.
 
 
 ## 🚀 Features
