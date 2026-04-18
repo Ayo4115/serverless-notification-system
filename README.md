@@ -211,17 +211,17 @@ You can trigger the event test directly inside AWS:
 }
 ```
 
-## Test-1- Result
+## Test-1 - Result
 
 <img width="1364" height="555" alt="image" src="https://github.com/user-attachments/assets/c04a3313-549b-46fb-9225-356f1860682f" />
 
-## Testt-2 -  Result
+## Testt-2 - Result
 
 
 <img width="1362" height="558" alt="image" src="https://github.com/user-attachments/assets/cf1ef031-fcab-408a-94b0-cc28eac75a7e" />
 
 
-## Test-2-Result
+## Test-3 - Result
 
 
 <img width="1365" height="544" alt="image" src="https://github.com/user-attachments/assets/e11fd943-20c2-4465-a192-29678b02321f" />
@@ -261,12 +261,8 @@ Check for these specific columns in the row:
 *   **Delivery:** Amazon SES (Simple Email Service) / SMS
 *   **Database:** Amazon DynamoDB
 
-## 📋 Prerequisites
-*   AWS CLI configured with appropriate permissions.
-*   Verified identities (Email/Phone) in SES/SNS.
-*   Node.js/Python/Go environment (depending on your Lambda runtime).
 
-## 🔧 Deployment
-1. Clone the repository:
-   ```bash
-   git clone https://github.com
+##  🚀 Conclusion
+
+***This project demonstrates how powerful AWS’s serverless ecosystem can be. With just a few managed services — Lambda, SNS, API Gateway, SES, and DynamoDB — you can build a scalable, cost-effective, event-driven architecture with minimal operational overhead.***
+
