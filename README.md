@@ -199,6 +199,9 @@ You can trigger the event test directly inside AWS:
 }
 ```
 
+## Test- 3
+
+
 ```bash
 {
     "event_name": "Discount Code",
@@ -224,6 +227,25 @@ You can trigger the event test directly inside AWS:
 <img width="1365" height="544" alt="image" src="https://github.com/user-attachments/assets/e11fd943-20c2-4465-a192-29678b02321f" />
 
 
+## Notification Emails
+
+
+<img width="1299" height="574" alt="image" src="https://github.com/user-attachments/assets/90504829-dd39-4bc0-bc4b-fcdcf57b9b76" />
+
+
+## The Final Verification: DynamoDB
+
+1. Navigate to the DynamoDB Console.
+2. Select Tables from the left menu and click on EventLogs.
+3. Click the Explore table items button in the top right.
+4. You should see an item with the event_id
+
+Check for these specific columns in the row:
+. EventName: User Signup
+. DeliveryStatus: SentToSNS
+. Timestamp: (The UTC time of your test)
+
+<img width="1351" height="545" alt="image" src="https://github.com/user-attachments/assets/5af6b469-8d4f-4638-b6e1-3b63ffcc90af" />
 
 
 
