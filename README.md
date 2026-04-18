@@ -39,6 +39,27 @@ SNS will act as your "message hub."
 
       Click **Create subscription** and then **confirm the subscription** in your email inbox.
 
+<img width="1368" height="334" alt="image" src="https://github.com/user-attachments/assets/403da93b-facc-4b8e-9226-52fb8b00554d" />
+
+## Subscription
+
+Once created, **copy the ARN** — you’ll need it in your Lambda configuration.
+
+
+<img width="1351" height="548" alt="image" src="https://github.com/user-attachments/assets/687d6928-3481-4c1e-96d5-0f771801a77c" />
+
+
+## Step 3: Create the Lambda Function
+
+The Lambda function will process the API request, publish to SNS, and log to DynamoDB.
+
+1. Go to the Lambda console -> Create function.
+2. Name it NotificationHandler and select Python 3.x as the runtime.
+3. Permissions: Under "Change default execution role," ensure it has permissions to write to CloudWatch Logs, DynamoDB, and SNS.
+
+
+<img width="1378" height="421" alt="image" src="https://github.com/user-attachments/assets/70eabd75-8e70-404f-a383-8558a046fa7f" />
+
 
 ## 🚀 Features
 *   **Decoupled Logic:** SNS allows for easy scaling and adding more subscribers without changing the core Lambda logic.
