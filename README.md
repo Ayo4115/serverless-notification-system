@@ -15,7 +15,7 @@ The workflow follows these steps:
 
    <img width="1400" height="933" alt="1_zoNTALeMQWNmjSOeMNeCAw" src="https://github.com/user-attachments/assets/32bd4c9f-651d-42de-a216-2a3bc7a4e84e" />
 
-## Step 1: Create the DynamoDB Table
+## 🚀 Step 1: Create the DynamoDB Table
 Firs, we will use Amazon DynamoDB to store and track event details.
 This table will store your event logs.
 1. Go to the DynamoDB console.
@@ -25,6 +25,19 @@ This table will store your event logs.
 5. Sort key: Timestamp (Number or String)
 
 <img width="1348" height="368" alt="image" src="https://github.com/user-attachments/assets/2a73332e-92e7-4ffa-aaa8-c61e095e2d28" />
+
+## 🚀 Step 2: Create the SNS Topic and Subscribers
+SNS will act as your "message hub."
+1. Go to the SNS console and select Topics -> Create topic.
+2. Select Standard type and name it NotificationTopic. Click Create topic.
+3. Add Subscribers:
+    . Click **Create subscription**.
+   
+    . **Protocol**: Select **Email** (or SMS).
+   
+      **Endpoint**: Enter your email address.
+
+      Click **Create subscription** and then **confirm the subscription** in your email inbox.
 
 
 ## 🚀 Features
