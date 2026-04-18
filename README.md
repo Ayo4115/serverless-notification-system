@@ -176,7 +176,55 @@ This creates the URL endpoint to trigger the system.
 
 ## Step 5: Testing the System
 
-You can trigger the event using a tool like Postman or curl.
+You can trigger the event test directly inside AWS:
+
+1. Go to your Lambda function in the AWS Console.
+2. Click the Test tab.
+3. For Event JSON, paste the BELOW sample payload
+
+```bash
+{
+    "body": "{\"event_name\": \"User Signup\", \"event_type\": \"Auth\", \"recipients\": \"admin@example.com\", \"message\": \"A new user has just signed up for your service!\"}"
+}
+```
+
+## Test- 2
+
+```bash
+{
+    "event_name": "Database Alert",
+    "event_type": "Critical",
+    "recipients": "dev-team@example.com",
+    "message": "High CPU usage detected on your main database cluster!"
+}
+```
+
+```bash
+{
+    "event_name": "Discount Code",
+    "event_type": "Marketing",
+    "recipients": "all-users@example.com",
+    "message": "Get 20% off your next order with code SAVE20!"
+}
+```
+
+## Test-1- Result
+
+<img width="1364" height="555" alt="image" src="https://github.com/user-attachments/assets/c04a3313-549b-46fb-9225-356f1860682f" />
+
+## Testt-2 -  Result
+
+
+<img width="1362" height="558" alt="image" src="https://github.com/user-attachments/assets/cf1ef031-fcab-408a-94b0-cc28eac75a7e" />
+
+
+## Test-2-Result
+
+
+<img width="1365" height="544" alt="image" src="https://github.com/user-attachments/assets/e11fd943-20c2-4465-a192-29678b02321f" />
+
+
+
 
 
 ## 🚀 Features
