@@ -61,6 +61,95 @@ The Lambda function will process the API request, publish to SNS, and log to Dyn
 <img width="1378" height="421" alt="image" src="https://github.com/user-attachments/assets/70eabd75-8e70-404f-a383-8558a046fa7f" />
 
 
+IAM Role -  Permission
+
+<img width="1365" height="589" alt="image" src="https://github.com/user-attachments/assets/0b7ac600-c4b7-49fc-8071-6b8ce46f797d" />
+
+## Set Environmental Variables:
+
+In the Lambda Console, go to Configuration > Environment variables.
+     Add SNS_TOPIC_ARN: (Paste your ARN here).
+     
+     Add TABLE_NAME: EventLogs.
+
+
+<img width="1338" height="525" alt="image" src="https://github.com/user-attachments/assets/e0215b05-3a52-4d2e-8032-5ddd8e31871e" />
+
+Python code
+
+import boto3
+import json
+import uuid
+import os
+from datetime import datetime
+
+# Initialize AWS clients
+sns = boto3.client('sns')
+dynamodb = boto3.resource('dynamodb')
+
+# Retrieve values from Environment Variables
+# Set these in the Lambda 'Configuration' tab under 'Environment variables'
+TOPIC_ARN = os.environ.get('SNS_TOPIC_ARN')
+TABLE_NAME = os.environ.get('TABLE_NAME', 'EventLogs')
+
+def lambda_handler(event, context):
+    table = dynamodb.Table(TABLE_NAME)
+    
+    try:
+        # 1. Parse Event Data from API Gateway
+        # Handles cases where body might be a string or already a dict
+        body = event.get('body', '{}')
+        if isinstance(body, str):
+            body = json.loads(body)
+            
+        event_name = body.get('event_name', 'Default Event')
+        event_type = body.get('event_type', 'General')
+        recipients = body.get('recipients', 'Subscribers')
+        message = body.get('message', 'No message content')
+        
+        event_id = str(uuid.uuid4())
+        timestamp = datetime.utcnow().isoformat()
+
+        # 2. Publish to SNS
+        sns_response = sns.publish(
+            TopicArn=TOPIC_ARN,
+            Message=message,
+            Subject=f"Notification: {event_name}"
+        )
+
+        # 3. Log to DynamoDB
+        table.put_item(
+            Item={
+                'EventID': event_id,
+                'Timestamp': timestamp,
+                'EventName': event_name,
+                'EventType': event_type,
+                'Recipients': recipients,
+                'DeliveryStatus': 'SentToSNS',
+                'SNS_MessageID': sns_response.get('MessageId')
+            }
+        )
+
+        return {
+            'statusCode': 200,
+            'headers': {'Content-Type': 'application/json'},
+            'body': json.dumps({
+                'status': 'Success',
+                'event_id': event_id,
+                'message': 'Notification sent and logged.'
+            })
+        }
+
+    except Exception as e:
+        print(f"Error processing notification: {str(e)}")
+        return {
+            'statusCode': 500,
+            'body': json.dumps({'error': 'Internal Server Error', 'details': str(e)})
+        }
+
+"""
+
+
 ## 🚀 Features
 *   **Decoupled Logic:** SNS allows for easy scaling and adding more subscribers without changing the core Lambda logic.
 *   **Fully Serverless:** No infrastructure to manage; scales automatically with demand.
